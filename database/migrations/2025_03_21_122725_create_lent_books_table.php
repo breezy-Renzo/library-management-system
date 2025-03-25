@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('lent_books', function (Blueprint $table) {
-            $table->id('lent_book_id');
-            $table->string('name_of_user');
+            $table->id('lent_book_ID');
+            $table->string('user_name');
             $table->string('name_of_book');
             $table->timestamp('return_date');
             $table->timestamps();

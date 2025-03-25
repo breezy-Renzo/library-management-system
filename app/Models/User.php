@@ -2,16 +2,20 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasRoles;
 
+    protected $primaryKey = 'user_ID';
     /**
      * The attributes that are mass assignable.
      *
@@ -21,6 +25,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'email_verified_at',
     ];
 
     /**
@@ -30,19 +36,22 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
-        'remember_token',
+    ];
+
+    //Converts email into proper Carbon date object
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'is_admin' => 'boolean',  //is_admin will return true or false instead of 1 and 0
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * Hash the password before saving.
      *
-     * @return array<string, string>
+     * @param string $value
+     * @return void
      */
-    protected function casts(): array
+    public function setPasswordAttributes($value)
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        $this->attributes['password'] = Hash::make($value);
     }
 }

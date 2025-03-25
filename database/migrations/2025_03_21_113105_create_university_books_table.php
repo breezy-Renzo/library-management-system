@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('university_books', function (Blueprint $table) {
             $table->id('book_ID');
-            $table->string('name');
+            $table->string('name'); 
             $table->string('author');
-            $table->string('summary');
-            $table->boolean('is_available');
+            $table->text('summary');
+            $table->boolean('is_available')->default(true);
             $table->timestamps();
         });
     }
