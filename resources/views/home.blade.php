@@ -1,11 +1,9 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home page</title>
-</head>
-<body>
-   <div>
+@extends('layouts.app')
+
+@section('title', 'Home Page')
+
+@section('content')
+
    <div class="login-container">
         <h2>Login</h2>
         <form action="#" method="POST">
@@ -21,5 +19,5 @@
         </form>
         <p>Don't have an account? <a href="#">Sign up</a></p>
    </div>
-</body>
-</html>
+
+@endsection

@@ -1,11 +1,9 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create new book</title>
-</head>
-<body>
-<h2>Create New Book</h2>
+@extends('layouts.app')
+
+@section('title', 'Create a Book')
+
+@section('content')
+    <h2>Create a new book</h2>
 
     @if ($errors->any())
         <div>
@@ -30,5 +28,4 @@
 
         <button type="submit">Create Book</button>
     </form>
-</body>
-</html>
+@endsection

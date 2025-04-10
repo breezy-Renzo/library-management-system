@@ -1,18 +1,19 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Books</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Books')
+
+@section('content')
+
     <h2>List of all books</h2>
     <ul>
         @foreach ($books as $book)
-            <li>
+        <li>
+            <a href="{{ url('/books/' . $book->book_ID) }}">
                 <strong>{{ $book->name }}</strong><br>
-                <p>Author(s): {{ $book->author }}</p>
-            </li>
+            </a>    
+            <p>Author(s): {{ $book->author }}</p>
+        </li>
         @endforeach
     </ul>
-</body>
-</html>
+    
+@endsection

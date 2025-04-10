@@ -27,4 +27,24 @@ class AdminController extends Controller
 
         return redirect('/books')->with('success', 'Book has been created');
     }
+
+    public function showBook($book_ID)
+    {
+        $book = University_book::findOrFail($book_ID);
+        return view('admin.update', compact('book'));
+    }
+
+    public function update(Request $request, $book_ID){
+
+        $validated = $request->validate([
+            'name' => 'sometimes|string|max:255',
+            'author' => 'sometimes|string|max:255',
+            'summary' => 'sometimes|string|max:500'
+        ]);
+        
+        $book = University_book::findOrFail($book_ID);
+        $book->update($validated); 
+
+        return redirect('/books')->with('success', 'Book updated successfully!');
+    }
 }    
