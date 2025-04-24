@@ -21,4 +21,10 @@
 
         <button type="submit">Update Book</button>
     </form>
+
+    <form action="{{ route('admin.update', $book->book_ID) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Delete</button>
+    </form>
 @endsection

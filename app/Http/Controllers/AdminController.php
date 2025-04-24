@@ -9,7 +9,7 @@ use App\Models\University_book;
 class AdminController extends Controller
 {
 
-    //Allows admin to create a new book
+    //Function that creates a new book
     public function create()
     {
         return view('admin.create');
@@ -17,6 +17,7 @@ class AdminController extends Controller
 
     public function store(Request $request)
     {
+        //validates user input
         $request->validate([
             'name' => 'required',
             'author' => 'required',
@@ -28,6 +29,8 @@ class AdminController extends Controller
         return redirect('/books')->with('success', 'Book has been created');
     }
 
+    
+    //Function that updates books
     public function showBook($book_ID)
     {
         $book = University_book::findOrFail($book_ID);
@@ -46,5 +49,13 @@ class AdminController extends Controller
         $book->update($validated); 
 
         return redirect('/books')->with('success', 'Book updated successfully!');
+    }
+
+    //Function that deletes book from database
+    public function destroy($book_ID){
+        $book = University_book::findOrFail($book_ID);
+        $book->delete();
+
+        return redirect('/books')->with('success', 'Book deleted successfully.');
     }
 }    
