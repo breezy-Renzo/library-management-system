@@ -1,31 +1,39 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Create new Book') }}
+        </h2>
+    </x-slot>
 
-@section('title', 'Create a Book')
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
+                @if ($errors->any())
+                    <div>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-@section('content')
-    <h2>Create a new book</h2>
+                <form method="POST" action="/books">
+                    @csrf
+                    <label>Title:</label><br>
+                    <input type="text" name="name" value="{{ old('name') }}"><br><br>
 
-    @if ($errors->any())
-        <div>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+                    <label>Author:</label><br>
+                    <textarea name="author">{{ old('author') }}</textarea><br><br>
+
+                    <label>Summary:</label><br>
+                    <textarea name="summary">{{ old('summary') }}</textarea><br><br>
+
+                    <x-button type="submit" class="ms-4">
+                        {{ __('Create Book') }}
+                    </x-button>
+                </form>
+                </div>
         </div>
-    @endif
-
-    <form method="POST" action="/books">
-        @csrf
-        <label>Title:</label><br>
-        <input type="text" name="name" value="{{ old('name') }}"><br><br>
-
-        <label>Author:</label><br>
-        <textarea name="author">{{ old('author') }}</textarea><br><br>
-
-        <label>Summary:</label><br>
-        <textarea name="summary">{{ old('summary') }}</textarea><br><br>
-
-        <button type="submit">Create Book</button>
-    </form>
-@endsection
+    </div>
+</x-app-layout>

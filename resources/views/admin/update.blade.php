@@ -1,30 +1,40 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Update or Delete') }}
+        </h2>
+    </x-slot>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
 
+                <h3>Enter value in fields you wish to update or press delete button to delete book:</h3><br>
+                <form action="{{ route('admin.update', $book) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <label>Title:</label><br>
+                    <input type="text" name="name" value="{{ old('name', $book->name) }}"><br><br>
 
-@section('title', $book->name)
+                    <label>Author:</label><br>
+                    <textarea name="author">{{ old('author', $book->author) }}</textarea><br><br>
 
-@section('content')
+                    <label>Summary:</label><br>
+                    <textarea name="summary">{{ old('summary', $book->summary) }}</textarea><br><br>
 
-    <h4>Enter value in fields you wish to update:</h4>
+                    <x-button type="submit" class="ms-4">
+                        {{ __('Update Book') }}
+                    </x-button>
+                </form> <br>
 
-    <form action="{{ route('admin.update', $book) }}" method="POST">
-        @csrf
-        @method('PUT')
-        <label>Title:</label><br>
-        <input type="text" name="name" value="{{ old('name', $book->name) }}"><br><br>
+                <form action="{{ route('admin.update', $book->book_ID) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                    @csrf
+                    @method('DELETE')
+                    <x-button type="submit" class="ms-4">
+                        {{ __('Delete Book') }}
+                    </x-button>
+                </form>
 
-        <label>Author:</label><br>
-        <textarea name="author">{{ old('author', $book->author) }}</textarea><br><br>
-
-        <label>Summary:</label><br>
-        <textarea name="summary">{{ old('summary', $book->summary) }}</textarea><br><br>
-
-        <button type="submit">Update Book</button>
-    </form>
-
-    <form action="{{ route('admin.update', $book->book_ID) }}" method="POST" onsubmit="return confirm('Are you sure?');">
-        @csrf
-        @method('DELETE')
-        <button type="submit">Delete</button>
-    </form>
-@endsection
+            </div>
+        </div>
+    </div>
+</x-app-layout>

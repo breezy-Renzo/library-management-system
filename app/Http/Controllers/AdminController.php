@@ -9,6 +9,12 @@ use App\Models\University_book;
 class AdminController extends Controller
 {
 
+    public function books()
+    {
+        $books = University_book::all();
+        return view('admin.books', compact('books')); 
+    }
+    
     //Function that creates a new book
     public function create()
     {
@@ -26,7 +32,7 @@ class AdminController extends Controller
 
         University_book::create($request->only(['name', 'author', 'summary']));
 
-        return redirect('/books')->with('success', 'Book has been created');
+        return redirect('/')->with('success', 'Book has been created');
     }
 
     
@@ -58,4 +64,8 @@ class AdminController extends Controller
 
         return redirect('/books')->with('success', 'Book deleted successfully.');
     }
+
+    
+
+    //Function that finds outdated emails
 }    
