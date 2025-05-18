@@ -26,7 +26,7 @@
                     </x-button>
                 </form> <br>
 
-                <form action="{{ route('admin.update', $book->book_ID) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                <form action="{{ route('admin.destroy', $book->book_ID) }}" method="POST" onsubmit="return confirm('Are you sure?');">
                     @csrf
                     @method('DELETE')
                     <x-button type="submit" class="ms-4">

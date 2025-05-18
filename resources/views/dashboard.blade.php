@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            <a href="/books"> Lend a book</a>  <a href="/create"> create a book</a>
+            {{ __('Dashboard') }}
         </h2>
     </x-slot>
 
