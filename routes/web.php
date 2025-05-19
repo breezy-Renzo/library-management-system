@@ -1,9 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\RoleMiddleware;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
-use App\Http\Middleware\RoleMiddleware;
+
 
 Route::get('/', function(){
     return view('home');
@@ -29,39 +31,18 @@ Route::get('/', function(){
     Route::get('/lend', [UserController::class, 'lend'])->name('lend');
 
 
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-])->group(function () {
-    Route::get('/admin/dashboard', function(){
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
-});
+    Route::get('/home', [RoleController::class, 'index']);
+
+
 
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/user/dashboard', function(){
-        return view('user.dashboard');
-    })->name('user.dashboard');
+    Route::get('/dashboard', function(){
+        return view('dashboard');
+    })->name('dashboard');
 });
 
-/* 
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-])->group(function () {
-    Route::get('/user/dashboard', [UserController::class, 'index'])
-        ->name('user.dashboard');
-});
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/user/dashboard', [UserController::class, 'index'])
-        ->name('user.dashboard');
-});
-
-*/

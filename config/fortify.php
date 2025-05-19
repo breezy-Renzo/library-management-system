@@ -12,7 +12,7 @@ return [
 
     'email' => 'email',
 
-    'home' => '/dashboard', // Redirect here after login
+    'home' => '/home', // Redirect here after login
 
     'middleware' => ['web'],
 
