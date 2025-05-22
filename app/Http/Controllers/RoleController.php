@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Auth;
 class RoleController extends Controller
 {
     public function index(){
-        $user = UserRole::Admin;
-        if(Auth::user()->role == $user){
+
+        if(Auth::user()->role == UserRole::Admin->value){
             return view('admin.home');
         }
         else{

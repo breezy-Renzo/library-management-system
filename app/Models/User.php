@@ -3,8 +3,6 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-
-use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -27,13 +25,14 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+
     protected $primaryKey = 'user_ID';
     
     protected $fillable = [
+        'role',
         'name',
         'email',
         'password',
-        'role',
     ];
 
     /**
@@ -67,7 +66,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'role' => UserRole::class
         ];
     }
+
+    public function lentBooks()
+    {
+        return $this->hasMany(Lent_book::class, 'user_ID', 'user_ID');
+    }
+
 }

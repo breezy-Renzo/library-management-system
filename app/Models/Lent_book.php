@@ -11,6 +11,7 @@ class Lent_book extends Model
     //Attributes that are mass-assignable
     protected $fillable = [
         'user_name',
+        'user_ID',
         'name_of_book',
         'return_date'
     ];
@@ -18,4 +19,13 @@ class Lent_book extends Model
     protected $casts = [
         'return_date' => 'datetime',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_ID', 'user_ID');
+    }
+
 }
+
+
+
