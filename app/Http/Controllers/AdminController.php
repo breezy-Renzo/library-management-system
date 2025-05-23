@@ -5,12 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Lent_book;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use App\Models\University_book;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\OverdueBookMail;
+
 
 class AdminController extends Controller
 {

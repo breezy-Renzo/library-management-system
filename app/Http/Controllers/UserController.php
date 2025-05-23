@@ -3,10 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lent_book;
-use Illuminate\Http\Request;
 use App\Models\University_book;
-use Illuminate\Support\Facades\Auth;
-
 
 
 class UserController extends Controller
@@ -34,7 +31,7 @@ class UserController extends Controller
 
         $user = auth()->user();
 
-        $borrowedCount = $user->lentBooks()->count();
+        $borrowedCount = Lent_book::where('user_ID', $user->user_ID)->count();
 
         if ($borrowedCount >= 2) {
             return redirect()->back()->with('error', 'You can only borrow up to 2 books.');

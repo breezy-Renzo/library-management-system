@@ -11,7 +11,7 @@
                 <ol>
                     @forelse($books as $book)
                         <li>
-                            <a href="{{ route('books.show', $book->lent_book_ID) }}" class="text-blue-600 hover:underline">
+                            <a href="{{ route('overdue.show', $book->lent_book_ID) }}" class="text-blue-600 hover:underline">
                                 <strong>Name of book: {{ $book->name_of_book }}</strong>
                             </a>
                             <p>Borrowed by: {{ $book->user_name }}</p>

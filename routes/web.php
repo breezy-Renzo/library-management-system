@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\RoleMiddleware;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
@@ -16,7 +15,7 @@ Route::get('/home', [RoleController::class, 'index']);
 // Authenticated Admin Routes
 // -----------------------------
 Route::middleware(['auth', 'admin'])->group(function(){
-    Route::get('/books', [AdminController::class, 'books']);
+    Route::get('/books', [AdminController::class, 'books'])->name('books');
     Route::get('/create', [AdminController::class, 'create']);
     Route::post('/books', [AdminController::class, 'store']);
     Route::get('/books/{book}', [AdminController::class, 'showBook'])->name('books.show');
@@ -25,7 +24,7 @@ Route::middleware(['auth', 'admin'])->group(function(){
     Route::get('/return-book', [AdminController::class, 'returnBook'])->name('return_book');
     Route::delete('/return-book', [AdminController::class, 'destroyBook'])->name('destroyBook');
     Route::get('/overdue', [AdminController::class, 'ListOfOverdueBooks'])->name('overdue');
-    Route::get('/overdue/{id}', [EmailController::class, 'show'])->name('books.show');
+    Route::get('/overdue/{id}', [EmailController::class, 'show'])->name('overdue.show');
     Route::get('/send-email/{userId}/{bookId}', [EmailController::class, 'overdueEmail'])->name('send.overdue.email');
     
 });
