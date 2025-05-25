@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 
 class EmailController extends Controller
 {
+    //Allows admin to send an email to user if book is overdue
     public function show($id){
         $book = Lent_book::findOrFail($id);
         return view('admin.show', compact('book'));

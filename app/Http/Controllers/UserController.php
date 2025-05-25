@@ -8,10 +8,12 @@ use App\Models\University_book;
 
 class UserController extends Controller
 {
+    //Home page
     public function index()
     {
         return view('dashboard');
     }
+    
     //shows list of all books
     public function userBook(){
 

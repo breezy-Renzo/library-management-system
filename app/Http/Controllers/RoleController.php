@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class RoleController extends Controller
 {
+    //Sends user to necessary home page based on role
     public function index(){
 
         if(Auth::user()->role == UserRole::Admin->value){

@@ -10,17 +10,19 @@ use App\Models\University_book;
 
 class AdminController extends Controller
 {
+    //Home page
     public function index(){
         return view('admin.home');
     }
 
+    //Shows all books
     public function books()
     {
         $books = University_book::all();
         return view('admin.books', compact('books'));
     }
 
-    //Function that creates a new book
+    //Allows admin to create a new book
     public function create()
     {
         return view('admin.create');
@@ -41,7 +43,7 @@ class AdminController extends Controller
     }
 
 
-    //Function that updates books
+    //Aollows admin to update books
     public function showBook($book_ID)
     {
         $book = University_book::findOrFail($book_ID);
@@ -91,6 +93,7 @@ class AdminController extends Controller
         }
     }
 
+    //Shows a list of borrowed books that are overdue
     public function ListOfOverdueBooks(){
         $books = Lent_book::all()->where('return_date', '<', now());
         return view('admin.overdueBooks', compact('books'));
