@@ -29,3 +29,5 @@ class UniversityBookSeeder extends Seeder
         }
     }
 }
+
+//TODO Instead of hard coding in the seeder we can use Facoties for this with Faker lib (Preinstall)

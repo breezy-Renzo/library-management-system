@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('lent_books', function (Blueprint $table) {
             $table->id('lent_book_ID');
-            $table->unsignedBigInteger('user_ID')->after('lent_book_ID');
+            $table->unsignedBigInteger('user_ID'); // removed afer that gave migration error
             $table->foreign('user_ID')->references('user_ID')->on('users')->onDelete('cascade');
             $table->string('user_name');
             $table->string('name_of_book');
